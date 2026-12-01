@@ -23,21 +23,22 @@ A traffic light system for a two-road intersection, running on the XNUCLEO-F103R
 ## Project Structure
 
 ```
-Core/Inc/   global.h  scheduler.h  software_timer.h  button.h  traffic_light.h
-            dht20.h  lcd.h  fsm_automatic.h  fsm_manual.h  fsm_tuning.h
-Core/Src/   corresponding .c files
+IDE/Core/Inc/   global.h  scheduler.h  software_timer.h  button.h  traffic_light.h
+                dht20.h  lcd.h  display.h  fsm_automatic.h  fsm_manual.h
+                fsm_tuning.h  fsm_mode.h
+IDE/Core/Src/   corresponding .c files
 ```
 
 ## Naming Conventions
 
 - File names: lowercase, words joined with underscores (e.g. `fsm_automatic.c`).
-- Function names: `<module>_<action>()` (e.g. `button_read()`, `traffic_set_state()`).
+- Function names: `<module>_<action>()` where possible (e.g. `traffic_set()`, `fsm_mode_run()`).
 - Commits: one meaningful change per commit, with a clear message (e.g. `scheduler: add one-shot task support`).
 
 ## Build and Flash
 
-1. Open STM32CubeIDE and choose **File → Import → Existing Projects into Workspace**, then select the repository folder.
-2. Check the `.ioc` file: the board must be NUCLEO-F103RB and **System Core → SYS → Debug** must be set to **Serial Wire**.
+1. Open STM32CubeIDE and choose **File → Import → Existing Projects into Workspace**, then select the `IDE` folder of the repository.
+2. Check `IDE/Assignment.ioc`: the board must be NUCLEO-F103RB and **System Core → SYS → Debug** must be set to **Serial Wire**.
 3. Build the project with **Project → Build Project**.
 4. Connect the board over USB and flash it with **Run → Debug / Run**.
 
@@ -61,4 +62,4 @@ Four push buttons are used: BTN1 (D8), BTN2 (D7), BTN3 (D9), BTN4 (D10). Every m
 
 ## Submitted Version
 
-Tag: `v1.0-final` — Commit: [hash]
+Tag: `v1.0-final`
